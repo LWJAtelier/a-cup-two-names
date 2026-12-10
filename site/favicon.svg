@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="milk tea">
+  <rect width="64" height="64" rx="14" fill="#FFF3E3"/>
+  <path d="M40.5 6 L34.5 22 L39.5 22 L45.5 7.5 Z" fill="#E58A9A"/>
+  <path d="M13 19 H51 L49 26 H15 Z" fill="#E8A87C"/>
+  <path d="M16 26 H48 L44.4 56.2 Q44 58.4 41.4 58.4 H22.6 Q20 58.4 19.6 56.2 Z"
+        fill="#F0C987" stroke="#B07A4F" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M18 30.5 H46 L45.3 36.5 H18.7 Z" fill="#FFF8EF" opacity=".9"/>
+  <circle cx="25"   cy="50.5" r="3.1" fill="#6B4A32"/>
+  <circle cx="32"   cy="52.5" r="3.1" fill="#6B4A32"/>
+  <circle cx="39"   cy="50.5" r="3.1" fill="#6B4A32"/>
+  <circle cx="28.5" cy="44.5" r="3.1" fill="#6B4A32"/>
+  <circle cx="35.5" cy="44.5" r="3.1" fill="#6B4A32"/>
+</svg>

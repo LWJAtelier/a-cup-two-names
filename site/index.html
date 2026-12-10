@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一盏双名 · A Cup, Two Names — Bilingual Menu Corpus Explorer</title>
+<meta name="description" content="Interactive trilingual corpus explorer for bilingual naming strategies on new-style tea brands' overseas menus.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-bg" aria-hidden="true">
+  <span class="doodle d1">🧋</span>
+  <span class="doodle d2">🍓</span>
+  <span class="doodle d3">🫧</span>
+  <span class="doodle d4">🥛</span>
+</div>
+<header class="topbar">
+  <a class="brandlink" href="#/">
+    <span class="logo">🧋</span>
+    <span class="apptitle" id="app-title">一盏双名 · A Cup, Two Names</span>
+  </a>
+  <nav id="mainnav">
+    <a href="#/" data-route="home"></a>
+    <a href="#/explorer" data-route="explorer"></a>
+    <a href="#/report" data-route="report"></a>
+    <a href="#/codebook" data-route="codebook"></a>
+    <a href="#/ai" data-route="ai"></a>
+  </nav>
+  <div class="langseg" id="langseg" role="group" aria-label="Interface language">
+    <button data-lang="zh-Hans" title="简体中文">简</button>
+    <button data-lang="zh-Hant" title="繁體中文">繁</button>
+    <button data-lang="en" title="English">EN</button>
+  </div>
+</header>
+<main id="app">
+  <section id="page-home" class="page"></section>
+  <section id="page-explorer" class="page">
+    <div class="toolbar card">
+      <div class="toolbar-row">
+        <span id="seglabel" class="seglabel"></span>
+        <div class="seg" id="viewseg" role="tablist">
+          <button data-view="all" class="seg-btn active" role="tab"></button>
+          <button data-view="terms" class="seg-btn" role="tab"></button>
+          <button data-view="sentences" class="seg-btn" role="tab"></button>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <input id="q" type="search" class="qbox" placeholder="Search Chinese / English / notes…" autocomplete="off">
+        <select id="f-brand" class="fsel"></select>
+        <select id="f-unit" class="fsel"></select>
+        <select id="f-unit_type" class="fsel"></select>
+        <select id="f-category" class="fsel"></select>
+        <select id="f-human_checked" class="fsel"></select>
+      </div>
+      <div class="toolbar-row toolbar-meta">
+        <span id="countchip" class="chip"></span>
+        <span id="selchip" class="chip sel hidden"></span>
+        <span id="checkchip" class="chip ok" title="chart/table consistency self-check"></span>
+        <span class="grow"></span>
+        <button id="clearbtn" class="btn"></button>
+        <button id="copyurl" class="btn"></button>
+        <button id="csvbtn" class="btn primary"></button>
+      </div>
+      <div id="activechips" class="activechips"></div>
+    </div>
+    <div class="grid2">
+      <div class="card chartcard"><h3 id="t-sankey"></h3><div id="sankey" class="chart"></div><p class="caption" id="c-sankey"></p></div>
+      <div class="card chartcard"><h3 id="t-bar"></h3><div id="brandbar" class="chart"></div><p class="caption" id="c-bar"></p></div>
+      <div class="card chartcard">
+        <h3 id="t-network"></h3>
+        <div class="netctrls">
+          <label id="l-netn"></label><input id="netn" type="range" min="10" max="120" step="5" value="40">
+          <label id="l-netw"></label><input id="netw" type="number" min="1" max="5" step="1" value="1">
+          <input id="netq" type="search">
+          <button id="netreset" class="btn small"></button>
+        </div>
+        <div id="network" class="chart"></div>
+        <p class="caption" id="c-network"></p>
+      </div>
+      <div class="card chartcard"><h3 id="t-ratio"></h3><div id="ratiochart" class="chart"></div><p class="caption" id="c-ratio"></p></div>
+    </div>
+    <div class="card gridcard">
+      <div class="gridhead"><h3 id="t-grid"></h3><span id="gridnote"></span><span class="grow"></span><button id="backcharts" class="btn small"></button></div>
+      <div class="tablewrap"><table id="grid"></table></div>
+      <div id="sentencelist" class="sentencelist hidden"></div>
+    </div>
+  </section>
+  <section id="page-report" class="page prose"></section>
+  <section id="page-codebook" class="page prose"></section>
+  <section id="page-ai" class="page prose"></section>
+  <section id="page-404" class="page prose">
+    <h1>404</h1><p id="e404msg"></p><p><a href="#/" id="e404back"></a></p>
+  </section>
+</main>
+<footer class="footer">
+  <span id="footertxt"></span>
+</footer>
+<script src="echarts.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
